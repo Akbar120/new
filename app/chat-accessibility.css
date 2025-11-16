@@ -1,0 +1,174 @@
+/* Accessibility utilities */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.sr-only:not(:focus):not(:active) {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Focus indicators */
+.focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .chat-window {
+    border-width: 2px !important;
+  }
+  
+  .chat-message {
+    border-width: 1px !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse,
+  .animate-bounce,
+  .animate-spin {
+    animation: none !important;
+  }
+  
+  .transition-all,
+  .transition-colors,
+  .transition-opacity {
+    transition: none !important;
+  }
+}
+
+/* Color contrast improvements */
+.chat-message.user {
+  color: white !important;
+  background-color: #2563eb !important;
+}
+
+.chat-message.assistant {
+  color: #1f2937 !important;
+  background-color: #f3f4f6 !important;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .chat-message.assistant {
+    color: #f9fafb !important;
+    background-color: #374151 !important;
+  }
+}
+
+/* Touch target size improvements */
+.chat-button,
+.voice-button,
+.send-button {
+  min-height: 44px !important;
+  min-width: 44px !important;
+}
+
+/* Keyboard navigation */
+.chat-window:focus-within {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Screen reader announcements */
+.announcement-region {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Chat-specific accessibility */
+.chat-container {
+  --chat-contrast-threshold: 4.5;
+}
+
+.chat-message-content {
+  line-height: 1.5;
+  word-wrap: break-word;
+  max-width: 65ch;
+}
+
+.chat-timestamp {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+/* Focus management */
+.chat-input:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.chat-button:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Status indicators */
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 0.5rem;
+}
+
+.status-indicator.online {
+  background-color: #10b981;
+}
+
+.status-indicator.typing {
+  background-color: #f59e0b;
+  animation: pulse 2s infinite;
+}
+
+/* Error states */
+.chat-error {
+  color: #dc2626;
+  background-color: #fee2e2;
+  border: 1px solid #dc2626;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  margin: 0.5rem 0;
+}
+
+/* Loading states */
+.chat-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  color: #6b7280;
+}
+
+/* Voice recognition feedback */
+.voice-feedback {
+  background-color: #fef3c7;
+  border: 1px solid #f59e0b;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  margin: 0.5rem 0;
+}
+
+.voice-feedback.listening {
+  background-color: #dbeafe;
+  border-color: #3b82f6;
+}
